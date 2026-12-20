@@ -42,6 +42,9 @@ export default defineConfig({
 
 oxlint finds the `tsconfig.json` of every file on its own; the type-aware rules read it.
 
+Files another tool writes stay out of Prettier through `.prettierignore`, so the two never undo
+each other: the changelog of a release tool, or workflow files delivered verbatim.
+
 ## Presets
 
 - **`base`**: the correctness category of oxlint, unicorn and oxc; every rule of typescript-eslint
