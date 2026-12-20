@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: roquerodrigo/workflows/.github/workflows/node-lint.yml@main
+    with:
+      script: lint
+
+  build:
+    needs: lint
+    uses: roquerodrigo/workflows/.github/workflows/node-build.yml@main
+
+  tests:
+    needs: lint
+    uses: roquerodrigo/workflows/.github/workflows/node-test.yml@main
+
+  update-pr-branch:
+    if: github.event_name == 'pull_request'
+    needs: [lint, build, tests]
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: roquerodrigo/workflows/.github/workflows/update-pr-branch.yml@main
