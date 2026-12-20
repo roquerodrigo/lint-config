@@ -1,0 +1,67 @@
+{
+  "name": "@roquerodrigo/lint-config",
+  "version": "0.0.0",
+  "description": "Shared oxlint and Prettier configuration for TypeScript projects: strict type-aware rules on TypeScript 7.1.",
+  "keywords": [
+    "oxlint",
+    "oxlint-config",
+    "prettier",
+    "prettier-config",
+    "typescript",
+    "lint"
+  ],
+  "license": "MIT",
+  "author": "Rodrigo Roque <rodrigogoncalvesroque@gmail.com>",
+  "homepage": "https://github.com/roquerodrigo/lint-config#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roquerodrigo/lint-config.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roquerodrigo/lint-config/issues"
+  },
+  "type": "module",
+  "exports": {
+    "./oxlint": {
+      "types": "./dist/oxlint/index.d.ts",
+      "import": "./dist/oxlint/index.js"
+    },
+    "./prettier": {
+      "types": "./dist/prettier.d.ts",
+      "import": "./dist/prettier.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "lint": "tsc --noEmit && oxlint && prettier --check .",
+    "format": "prettier --write . && oxlint --fix",
+    "test": "node --test --experimental-test-coverage --test-coverage-include='src/**' --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 'tests/*.test.ts'",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "tsrs": "^7.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
+    "typescript": "~7.1.2"
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.98.0",
+    "prettier": ">=3.10.0"
+  }
+}
