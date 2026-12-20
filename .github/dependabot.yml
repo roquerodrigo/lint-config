@@ -17,6 +17,10 @@ updates:
       prefix: 'deps'
       prefix-development: 'deps-dev'
       include: 'scope'
+    ignore:
+      # The package supports Node 24, so its types stay on that line.
+      - dependency-name: '@types/node'
+        versions: ['>= 25']
 
   - package-ecosystem: 'github-actions'
     directory: '/'
