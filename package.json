@@ -1,6 +1,6 @@
 {
   "name": "@roquerodrigo/lint-config",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared oxlint and Prettier configuration for TypeScript projects: strict type-aware rules on TypeScript 7.1.",
   "keywords": [
     "oxlint",
