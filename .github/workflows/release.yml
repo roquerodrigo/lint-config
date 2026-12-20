@@ -5,13 +5,21 @@ name: Release
 # stored here.
 #
 # The `workflow_run.event == 'push'` condition is what stops a pull request with
-# green CI from cutting a release.
+# green CI from cutting a release. A manual run from the Actions tab can force the
+# release pull request when nothing in the commits matters to those who install the
+# package.
 
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Open the release pull request even when nothing relevant changed
+        type: boolean
+        default: false
 
 concurrency:
   group: release
@@ -23,8 +31,9 @@ jobs:
   release:
     name: Release
     if: >-
-      github.event.workflow_run.event == 'push' &&
-      github.event.workflow_run.conclusion == 'success'
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -40,6 +49,7 @@ jobs:
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          force: ${{ inputs.force == true }}
 
   publish:
     needs: release
