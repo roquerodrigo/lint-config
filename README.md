@@ -1,3 +1,68 @@
 # lint-config
 
-Shared oxlint and Prettier configuration for TypeScript projects.
+Shared [oxlint](https://oxc.rs/docs/guide/usage/linter) and [Prettier](https://prettier.io)
+configuration for TypeScript projects. The rules are strict and type-aware: oxlint checks them on
+TypeScript 7.1 through [`tsrs`](https://github.com/oxc-project/tsrs), so a project can run the
+TypeScript 7 compiler without typescript-eslint.
+
+## Install
+
+```sh
+npm install --save-dev @roquerodrigo/lint-config oxlint prettier typescript
+```
+
+`tsrs`, `eslint-plugin-perfectionist` and `@stylistic/eslint-plugin` come with the package.
+Node 24 or later is required.
+
+## Use
+
+`oxlint.config.ts` stacks the presets the project needs:
+
+```ts
+import { base, react } from '@roquerodrigo/lint-config/oxlint';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig({
+  extends: [base, react],
+  ignorePatterns: ['dist/**'],
+});
+```
+
+`package.json` points Prettier at the shared configuration and keeps the lint script check-only:
+
+```json
+{
+  "prettier": "@roquerodrigo/lint-config/prettier",
+  "scripts": {
+    "lint": "tsc --noEmit && oxlint && prettier --check .",
+    "format": "prettier --write . && oxlint --fix"
+  }
+}
+```
+
+oxlint finds the `tsconfig.json` of every file on its own; the type-aware rules read it.
+
+## Presets
+
+- **`base`**: the correctness category of oxlint, unicorn and oxc; every rule of typescript-eslint
+  `strictTypeChecked` and `stylisticTypeChecked` that oxlint implements; perfectionist
+  `recommended-natural`; a blank line before every `return` that follows a statement; `curly: all`,
+  `eqeqeq` (null comparisons allowed), `no-else-return`, `no-nested-ternary` and `object-shorthand`;
+  explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
+  `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`; `max-depth` 3, `max-params` 5
+  and `max-lines-per-function` 80.
+- **`react`**: the React, React Hooks and jsx-a11y rules oxlint implements, the hooks rules
+  included.
+- **`nextjs`**: every Next.js rule oxlint implements.
+
+A few options keep the strict rules practical: numbers are allowed in template literals,
+`node:test` calls may float their promises, and promise-returning functions may be passed to JSX
+attributes.
+
+Prettier uses a 100 column line and single quotes.
+
+## Contributing
+
+`npm run lint`, `npm test` and `npm run build` must pass. Every preset has fixtures under
+`tests/fixtures/<preset>/`: `violations.*` lists the rules the preset must report and `clean.*`
+must report nothing, so a change to the rules shows up in the tests.
