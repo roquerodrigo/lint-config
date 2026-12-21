@@ -331,6 +331,17 @@ export const typescriptCases: RuleCases = {
       valid: 'export const f = (a: string): string => a;',
     },
   ],
+  'typescript/no-unsafe-type-assertion': [
+    {
+      invalid: "export const f = (a: string): 'b' | 'c' => a as 'b' | 'c';",
+      valid:
+        "const isLetter = (a: string): a is 'b' | 'c' => a === 'b' || a === 'c';\nexport const f = (a: string): string => (isLetter(a) ? a : 'b');",
+    },
+    {
+      invalid: 'export const f = (a: string): { b: 1 } => JSON.parse(a) as { b: 1 };',
+      valid: "export const a = 'b' as string;",
+    },
+  ],
   'typescript/non-nullable-type-assertion-style': [
     {
       invalid: 'export const f = (a: string | undefined): string => a as string;',

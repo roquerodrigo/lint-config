@@ -27,10 +27,13 @@ export const base: OxlintConfig = {
     typeAware: true,
   },
   overrides: [
-    // A suite is one function that grows with its cases.
+    // A suite is one function that grows with its cases, and a fake only has the members a test uses.
     {
       files: TEST_FILES,
-      rules: { 'max-lines-per-function': 'off' },
+      rules: {
+        'max-lines-per-function': 'off',
+        'typescript/no-unsafe-type-assertion': 'off',
+      },
     },
   ],
   plugins: ['typescript', 'unicorn', 'oxc', 'import'],
@@ -185,6 +188,7 @@ export const base: OxlintConfig = {
     'typescript/no-unsafe-function-type': 'error',
     'typescript/no-unsafe-member-access': 'error',
     'typescript/no-unsafe-return': 'error',
+    'typescript/no-unsafe-type-assertion': 'error',
     'typescript/non-nullable-type-assertion-style': 'error',
     'typescript/only-throw-error': 'error',
     'typescript/prefer-find': 'error',
