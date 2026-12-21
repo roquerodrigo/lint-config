@@ -66,12 +66,17 @@ each other: the changelog of a release tool, or workflow files delivered verbati
     `curly: all`, `eqeqeq` (null comparisons allowed), `no-else-return` and `no-nested-ternary`.
   - Explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
     `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`.
-  - `max-depth` 3, `max-params` 5 and `max-lines-per-function` 80.
+  - `max-depth` 3, `max-params` 5 and `max-lines-per-function` 80, test files excepted.
   - Disable comments that no longer silence anything are errors.
 - **`react`**: the correctness rules of React, React Hooks and jsx-a11y, `rules-of-hooks`, and rules
   against components defined during render, context values rebuilt on every render, state derived in
   effects, buttons without a `type`, unsafe links and frames, and redundant JSX.
 - **`nextjs`**: every Next.js rule oxlint implements.
+- **`vitest`**: the correctness rules of vitest and no repeated titles, so a focused or empty test
+  does not reach CI. Methods may be passed to `expect` in `*.test.*` and `*.spec.*` files.
+- **`nestjs`**: for projects with `emitDecoratorMetadata`. `consistent-type-imports` is off, because
+  its fix turns an injected class into a type and leaves nothing to inject at runtime, and a class
+  that only carries a decorator is accepted.
 
 A few options keep the strict rules practical: numbers, and nothing else beyond strings, are allowed
 in template literals, `node:test` calls may float their promises, and promise-returning functions may be passed to JSX

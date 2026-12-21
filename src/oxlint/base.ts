@@ -2,6 +2,8 @@ import type { OxlintConfig } from 'oxlint';
 
 import perfectionist from 'eslint-plugin-perfectionist';
 
+import { TEST_FILES } from './test-files.ts';
+
 // The rules of typescript-eslint strictTypeChecked and stylisticTypeChecked that oxlint implements, the
 // correctness category of every plugin it turns on, perfectionist recommended-natural, and the limits
 // and conventions the projects share. Type-aware rules run on TypeScript 7.1 through tsrs.
@@ -9,6 +11,10 @@ export const base: OxlintConfig = {
   categories: { correctness: 'error' },
   jsPlugins: ['eslint-plugin-perfectionist', '@stylistic/eslint-plugin'],
   options: { reportUnusedDisableDirectives: 'error', typeAware: true },
+  overrides: [
+    // A suite is one function that grows with its cases.
+    { files: TEST_FILES, rules: { 'max-lines-per-function': 'off' } },
+  ],
   plugins: ['typescript', 'unicorn', 'oxc', 'import'],
   rules: {
     ...perfectionist.configs['recommended-natural'].rules,
