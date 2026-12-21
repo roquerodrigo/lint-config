@@ -16,5 +16,12 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "tests/*.ts", "oxlint.config.ts", "prettier.config.ts"]
+  "include": [
+    "src",
+    "tests/*.ts",
+    "tests/cases/*.ts",
+    "tests/support/*.ts",
+    "oxlint.config.ts",
+    "prettier.config.ts"
+  ]
 }
