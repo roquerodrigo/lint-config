@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0](https://github.com/roquerodrigo/lint-config/compare/v1.1.0...v1.2.0) (2026-12-21)
+
+### Improvements
+
+- The base preset now enables the no-unsafe-type-assertion rule, so assertions to a narrower type are reported as errors and external data needs a type guard; test files are exempt and may still assert. ([#14](https://github.com/roquerodrigo/lint-config/pull/14))
+
 ## [1.1.0](https://github.com/roquerodrigo/lint-config/compare/v1.0.1...v1.1.0) (2026-12-21)
 
 Adds vitest and nestjs presets, a shared strict tsconfig, many more base and react rules, and one-property-per-line formatting.
