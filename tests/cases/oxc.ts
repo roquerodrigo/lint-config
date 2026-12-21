@@ -2,7 +2,10 @@ import type { RuleCases } from '../support/rule-cases.ts';
 
 export const oxcCases: RuleCases = {
   'oxc/approx-constant': [
-    { invalid: 'export const a = 3.141592;', valid: 'export const a = Math.PI;' },
+    {
+      invalid: 'export const a = 3.141592;',
+      valid: 'export const a = Math.PI;',
+    },
   ],
   'oxc/misrefactored-assign-op': [
     {

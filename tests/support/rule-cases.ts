@@ -61,10 +61,18 @@ export function lintRuleCases(presets: readonly Preset[], cases: RuleCases): Rul
       const reports = (kind: 'invalid' | 'valid'): boolean =>
         reported.get(`${directory}/${kind}`)?.has(diagnosticCode(rule)) ?? false;
 
-      return { invalidReports: reports('invalid'), rule, source, validReports: reports('valid') };
+      return {
+        invalidReports: reports('invalid'),
+        rule,
+        source,
+        validReports: reports('valid'),
+      };
     });
   } finally {
-    rmSync(workspace, { force: true, recursive: true });
+    rmSync(workspace, {
+      force: true,
+      recursive: true,
+    });
   }
 }
 
@@ -82,7 +90,11 @@ function reportedCodes(workspace: string): Map<string, Set<string>> {
   const run = spawnSync(
     path.join(repositoryRoot, 'node_modules/.bin/oxlint'),
     ['-c', 'preset.config.ts', '-f', 'json', 'cases'],
-    { cwd: workspace, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+    {
+      cwd: workspace,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    },
   );
   const report = JSON.parse(run.stdout) as { diagnostics: { code?: string; filename: string }[] };
   const codes = new Map<string, Set<string>>();
@@ -111,7 +123,11 @@ function writeCases(
         }
       }
 
-      return { directory, rule, source };
+      return {
+        directory,
+        rule,
+        source,
+      };
     }),
   );
 }
@@ -125,6 +141,9 @@ function writeWorkspace(workspace: string, presets: readonly Preset[]): void {
   );
   writeFileSync(
     path.join(workspace, 'tsconfig.json'),
-    JSON.stringify({ compilerOptions, include: ['cases'] }),
+    JSON.stringify({
+      compilerOptions,
+      include: ['cases'],
+    }),
   );
 }

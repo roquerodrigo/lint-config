@@ -40,7 +40,10 @@ export const importCases: RuleCases = {
     },
   ],
   'import/no-mutable-exports': [
-    { invalid: 'export let a = 1;\na = 2;', valid: 'export const a = 1;' },
+    {
+      invalid: 'export let a = 1;\na = 2;',
+      valid: 'export const a = 1;',
+    },
   ],
   'import/no-self-import': [
     {

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { check, format } from 'prettier';
 
 import { base, nextjs, react } from '../src/oxlint/index.ts';
 import prettierConfig from '../src/prettier.ts';
@@ -42,6 +44,9 @@ test('base reports the strict type-aware, sorting and convention rules', () => {
   const diagnostics = diagnosticsOf('base');
 
   assert.deepEqual(codesIn(diagnostics, 'violations.ts'), [
+    '@stylistic(list-style)',
+    '@stylistic(list-style)',
+    '@stylistic(list-style)',
     '@stylistic(padding-line-between-statements)',
     'eslint(curly)',
     'perfectionist(sort-modules)',
@@ -118,11 +123,42 @@ test('the effective rules change only on purpose', (context) => {
 });
 
 test('the presets stack through extends', () => {
-  assert.deepEqual(base.options, { reportUnusedDisableDirectives: 'error', typeAware: true });
+  assert.deepEqual(base.options, {
+    reportUnusedDisableDirectives: 'error',
+    typeAware: true,
+  });
   assert.deepEqual(react.plugins, ['react', 'jsx-a11y']);
   assert.deepEqual(nextjs.plugins, ['nextjs']);
 });
 
+test('prettier breaks one property per line and keeps trailing commas', async () => {
+  const formatted = await format(
+    'export const view = <Row alpha="1" beta="2" />;\nexport const pair = {\n  alpha: 1, beta: 2 };',
+    {
+      ...prettierConfig,
+      parser: 'typescript',
+    },
+  );
+
+  assert.equal(
+    formatted,
+    'export const view = (\n  <Row\n    alpha="1"\n    beta="2"\n  />\n);\nexport const pair = {\n  alpha: 1,\n  beta: 2,\n};\n',
+  );
+});
+
 test('prettier uses single quotes and a 100 column line', () => {
-  assert.deepEqual(prettierConfig, { printWidth: 100, singleQuote: true });
+  assert.equal(prettierConfig.printWidth, 100);
+  assert.equal(prettierConfig.singleQuote, true);
+});
+
+test('prettier keeps the code the object rule accepts', async () => {
+  const fixture = fileURLToPath(new URL('fixtures/react/clean.tsx', import.meta.url));
+
+  assert.equal(
+    await check(readFileSync(fixture, 'utf8'), {
+      ...prettierConfig,
+      filepath: fixture,
+    }),
+    true,
+  );
 });

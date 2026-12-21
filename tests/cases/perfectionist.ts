@@ -74,6 +74,10 @@ export const perfectionistCases: RuleCases = {
       invalid: 'export interface A {\n  c: 1;\n  b: 1;\n}',
       valid: 'export interface A {\n  b: 1;\n  c: 1;\n}',
     },
+    {
+      invalid: 'export interface A {\n  y: 1;\n\n  c: 1;\n  b: 1;\n}',
+      valid: 'export interface A {\n  x: 1;\n  y: 1;\n\n  b: 1;\n  c: 1;\n}',
+    },
   ],
   'perfectionist/sort-intersection-types': [
     {
@@ -116,10 +120,24 @@ export const perfectionistCases: RuleCases = {
     },
   ],
   'perfectionist/sort-object-types': [
-    { invalid: 'export type A = { c: 1; b: 1 };', valid: 'export type A = { b: 1; c: 1 };' },
+    {
+      invalid: 'export type A = { c: 1; b: 1 };',
+      valid: 'export type A = { b: 1; c: 1 };',
+    },
+    {
+      invalid: 'export type A = {\n  y: 1;\n\n  c: 1;\n  b: 1;\n};',
+      valid: 'export type A = {\n  x: 1;\n  y: 1;\n\n  b: 1;\n  c: 1;\n};',
+    },
   ],
   'perfectionist/sort-objects': [
-    { invalid: 'export const a = { c: 1, b: 2 };', valid: 'export const a = { b: 2, c: 1 };' },
+    {
+      invalid: 'export const a = { c: 1, b: 2 };',
+      valid: 'export const a = { b: 2, c: 1 };',
+    },
+    {
+      invalid: 'export const a = {\n  y: 1,\n\n  c: 1,\n  b: 1,\n};',
+      valid: 'export const a = {\n  x: 1,\n  y: 1,\n\n  b: 1,\n  c: 1,\n};',
+    },
   ],
   'perfectionist/sort-sets': [
     {
@@ -136,9 +154,15 @@ export const perfectionistCases: RuleCases = {
     },
   ],
   'perfectionist/sort-union-types': [
-    { invalid: "export type A = 'c' | 'b';", valid: "export type A = 'b' | 'c';" },
+    {
+      invalid: "export type A = 'c' | 'b';",
+      valid: "export type A = 'b' | 'c';",
+    },
   ],
   'perfectionist/sort-variable-declarations': [
-    { invalid: 'export const c = 1, b = 2;', valid: 'export const b = 2, c = 1;' },
+    {
+      invalid: 'export const c = 1, b = 2;',
+      valid: 'export const b = 2, c = 1;',
+    },
   ],
 };

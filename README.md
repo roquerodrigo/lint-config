@@ -42,10 +42,13 @@ export default defineConfig({
   "prettier": "@roquerodrigo/lint-config/prettier",
   "scripts": {
     "lint": "tsc --noEmit && oxlint && prettier --check .",
-    "format": "prettier --write . && oxlint --fix"
+    "format": "oxlint --fix && prettier --write ."
   }
 }
 ```
+
+`format` runs oxlint first: its fixes break objects into lines and Prettier settles the indentation.
+Deeply nested objects may need a second run, since overlapping fixes are applied one at a time.
 
 oxlint finds the `tsconfig.json` of every file on its own; the type-aware rules read it.
 
@@ -64,9 +67,12 @@ each other: the changelog of a release tool, or workflow files delivered verbati
   - Imports first and without cycles, duplicates or the bare names of Node modules.
   - perfectionist `recommended-natural`, a blank line before every `return` that follows a statement,
     `curly: all`, `eqeqeq` (null comparisons allowed), `no-else-return` and `no-nested-ternary`.
+  - One property per line in interfaces and in objects with two or more properties. Destructuring,
+    imports and inline types stay as Prettier lays them out. A blank line between properties starts a
+    new group, sorted on its own.
   - Explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
     `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`.
-  - `max-depth` 3, `max-params` 5 and `max-lines-per-function` 80, test files excepted.
+  - `max-depth` 3, `max-params` 5 and `max-lines-per-function` 100, test files excepted.
   - Disable comments that no longer silence anything are errors.
 - **`react`**: the correctness rules of React, React Hooks and jsx-a11y, `rules-of-hooks`, and rules
   against components defined during render, context values rebuilt on every render, state derived in
@@ -82,7 +88,8 @@ A few options keep the strict rules practical: numbers, and nothing else beyond 
 in template literals, `node:test` calls may float their promises, and promise-returning functions may be passed to JSX
 attributes.
 
-Prettier uses a 100 column line and single quotes.
+Prettier uses a 100 column line, single quotes, one JSX attribute per line when there are two or more,
+and trailing commas wherever the syntax allows them in multi-line code.
 
 ## Contributing
 

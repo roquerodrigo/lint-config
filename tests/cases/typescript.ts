@@ -8,7 +8,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/array-type': [
-    { invalid: 'export type A = Array<string>;', valid: 'export type A = string[];' },
+    {
+      invalid: 'export type A = Array<string>;',
+      valid: 'export type A = string[];',
+    },
   ],
   'typescript/ban-ts-comment': [
     {
@@ -51,7 +54,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/consistent-type-definitions': [
-    { invalid: 'export type A = { b: 1 };', valid: 'export interface A {\n  b: 1;\n}' },
+    {
+      invalid: 'export type A = { b: 1 };',
+      valid: 'export interface A {\n  b: 1;\n}',
+    },
   ],
   'typescript/consistent-type-exports': [
     {
@@ -125,10 +131,16 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-empty-object-type': [
-    { invalid: 'export interface A {}', valid: 'export interface A {\n  b: 1;\n}' },
+    {
+      invalid: 'export interface A {}',
+      valid: 'export interface A {\n  b: 1;\n}',
+    },
   ],
   'typescript/no-explicit-any': [
-    { invalid: 'export type A = any;', valid: 'export type A = unknown;' },
+    {
+      invalid: 'export type A = any;',
+      valid: 'export type A = unknown;',
+    },
   ],
   'typescript/no-extraneous-class': [
     {
@@ -161,10 +173,16 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-inferrable-types': [
-    { invalid: 'export const a: number = 1;', valid: 'export const a = 1;' },
+    {
+      invalid: 'export const a: number = 1;',
+      valid: 'export const a = 1;',
+    },
   ],
   'typescript/no-invalid-void-type': [
-    { invalid: 'export type A = string | void;', valid: 'export type A = string | undefined;' },
+    {
+      invalid: 'export type A = string | void;',
+      valid: 'export type A = string | undefined;',
+    },
   ],
   'typescript/no-misused-promises': [
     {
@@ -188,7 +206,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-namespace': [
-    { invalid: 'export namespace A {\n  export const b = 1;\n}', valid: 'export const b = 1;' },
+    {
+      invalid: 'export namespace A {\n  export const b = 1;\n}',
+      valid: 'export const b = 1;',
+    },
   ],
   'typescript/no-non-null-asserted-nullish-coalescing': [
     {
@@ -203,7 +224,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-require-imports': [
-    { invalid: "export const a = require('node:fs');", valid: "export * from 'node:fs';" },
+    {
+      invalid: "export const a = require('node:fs');",
+      valid: "export * from 'node:fs';",
+    },
   ],
   'typescript/no-unnecessary-boolean-literal-compare': [
     {
@@ -218,7 +242,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-unnecessary-template-expression': [
-    { invalid: "export const a = `${'b'} c`;", valid: 'export const a = `b c`;' },
+    {
+      invalid: "export const a = `${'b'} c`;",
+      valid: 'export const a = `b c`;',
+    },
   ],
   'typescript/no-unnecessary-type-arguments': [
     {
@@ -287,7 +314,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/no-unsafe-function-type': [
-    { invalid: 'export type A = Function;', valid: 'export type A = () => void;' },
+    {
+      invalid: 'export type A = Function;',
+      valid: 'export type A = () => void;',
+    },
   ],
   'typescript/no-unsafe-member-access': [
     {
@@ -328,7 +358,10 @@ export const typescriptCases: RuleCases = {
     },
   ],
   'typescript/prefer-function-type': [
-    { invalid: 'export interface A {\n  (): void;\n}', valid: 'export type A = () => void;' },
+    {
+      invalid: 'export interface A {\n  (): void;\n}',
+      valid: 'export type A = () => void;',
+    },
   ],
   'typescript/prefer-includes': [
     {
@@ -427,10 +460,22 @@ export const typescriptCases: RuleCases = {
       invalid: 'export const f = (a: null): string => `${a}`;',
       valid: 'export const f = (a: number): string => `${a}`;',
     },
-    { invalid: 'export const f = (a: boolean): string => `${a}`;', valid: 'export const a = `b`;' },
-    { invalid: 'export const f = (a: any): string => `${a}`;', valid: 'export const a = `b`;' },
-    { invalid: 'export const f = (a: RegExp): string => `${a}`;', valid: 'export const a = `b`;' },
-    { invalid: 'export const f = (a: never): string => `${a}`;', valid: 'export const a = `b`;' },
+    {
+      invalid: 'export const f = (a: boolean): string => `${a}`;',
+      valid: 'export const a = `b`;',
+    },
+    {
+      invalid: 'export const f = (a: any): string => `${a}`;',
+      valid: 'export const a = `b`;',
+    },
+    {
+      invalid: 'export const f = (a: RegExp): string => `${a}`;',
+      valid: 'export const a = `b`;',
+    },
+    {
+      invalid: 'export const f = (a: never): string => `${a}`;',
+      valid: 'export const a = `b`;',
+    },
   ],
   'typescript/return-await': [
     {

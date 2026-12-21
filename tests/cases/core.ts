@@ -3,6 +3,20 @@ import type { RuleCases } from '../support/rule-cases.ts';
 const statements = (count: number): string => '  console.log(1);\n'.repeat(count);
 
 export const coreCases: RuleCases = {
+  '@stylistic/list-style': [
+    {
+      invalid: 'export const a = { b: 1, c: 2 };',
+      valid: 'export const a = {\n  b: 1,\n  c: 2,\n};',
+    },
+    {
+      invalid: 'export const a = [{ b: 1, c: 2 }];',
+      valid: 'export const a = [{ b: 1 }, { b: 2 }];',
+    },
+    {
+      invalid: 'export interface A { b: 1 }',
+      valid: 'export const f = ({ b, c }: { b: 1; c: 1 }): number => b + c;',
+    },
+  ],
   '@stylistic/padding-line-between-statements': [
     {
       invalid: 'export const f = (): number => {\n  const a = 1;\n  return a;\n};',
@@ -63,8 +77,8 @@ export const coreCases: RuleCases = {
   ],
   'max-lines-per-function': [
     {
-      invalid: `export function f(): void {\n${statements(79)}}`,
-      valid: `export function f(): void {\n${statements(78)}\n// comment\n}`,
+      invalid: `export function f(): void {\n${statements(99)}}`,
+      valid: `export function f(): void {\n${statements(98)}\n// comment\n}`,
     },
   ],
   'max-params': [
@@ -75,7 +89,10 @@ export const coreCases: RuleCases = {
     },
   ],
   'no-array-constructor': [
-    { invalid: 'export const a = new Array(1, 2);', valid: 'export const a = [1, 2];' },
+    {
+      invalid: 'export const a = new Array(1, 2);',
+      valid: 'export const a = [1, 2];',
+    },
   ],
   'no-case-declarations': [
     {
@@ -160,7 +177,10 @@ export const coreCases: RuleCases = {
     },
   ],
   'no-new-wrappers': [
-    { invalid: "export const a = new String('b');", valid: 'export const a = String(1);' },
+    {
+      invalid: "export const a = new String('b');",
+      valid: 'export const a = String(1);',
+    },
   ],
   'no-param-reassign': [
     {
@@ -181,7 +201,10 @@ export const coreCases: RuleCases = {
     },
   ],
   'no-regex-spaces': [
-    { invalid: 'export const a = /b   c/;', valid: 'export const a = /b {3}c/;' },
+    {
+      invalid: 'export const a = /b   c/;',
+      valid: 'export const a = /b {3}c/;',
+    },
   ],
   'no-return-assign': [
     {
@@ -255,7 +278,12 @@ export const coreCases: RuleCases = {
       valid: 'export function f(): void {\n  console.log(1);\n}',
     },
   ],
-  'no-var': [{ invalid: 'export var a = 1;', valid: 'export const a = 1;' }],
+  'no-var': [
+    {
+      invalid: 'export var a = 1;',
+      valid: 'export const a = 1;',
+    },
+  ],
   'object-shorthand': [
     {
       invalid: 'const a = 1;\nexport const b = { a: a };',

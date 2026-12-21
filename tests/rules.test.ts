@@ -26,15 +26,38 @@ function assertOutcomes(outcomes: ReturnType<typeof lintRuleCases>): void {
         .filter((outcome) => outcome.validReports)
         .map((outcome) => describe(outcome, outcome.source.valid)),
     },
-    { invalidNotReported: [], validReported: [] },
+    {
+      invalidNotReported: [],
+      validReported: [],
+    },
   );
 }
 
 const presets = [
-  { cases: baseCases, name: 'base', preset: base, stack: ['base'] },
-  { cases: nestjsCases, name: 'nestjs', preset: nestjs, stack: ['base', 'nestjs'] },
-  { cases: reactCases, name: 'react', preset: react, stack: ['base', 'react'] },
-  { cases: vitestCases, name: 'vitest', preset: vitest, stack: ['base', 'vitest'] },
+  {
+    cases: baseCases,
+    name: 'base',
+    preset: base,
+    stack: ['base'],
+  },
+  {
+    cases: nestjsCases,
+    name: 'nestjs',
+    preset: nestjs,
+    stack: ['base', 'nestjs'],
+  },
+  {
+    cases: reactCases,
+    name: 'react',
+    preset: react,
+    stack: ['base', 'react'],
+  },
+  {
+    cases: vitestCases,
+    name: 'vitest',
+    preset: vitest,
+    stack: ['base', 'vitest'],
+  },
 ] as const;
 
 for (const { cases, name, preset, stack } of presets) {

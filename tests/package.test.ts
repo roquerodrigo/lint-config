@@ -36,7 +36,10 @@ before(() => {
 });
 
 after(() => {
-  rmSync(project, { force: true, recursive: true });
+  rmSync(project, {
+    force: true,
+    recursive: true,
+  });
 });
 
 test('the published package lints a project', () => {
@@ -52,7 +55,10 @@ test('the published package lints a project', () => {
   const run = spawnSync(
     path.join(installedDependencies, '.bin/oxlint'),
     ['-f', 'unix', 'main.ts'],
-    { cwd: project, encoding: 'utf8' },
+    {
+      cwd: project,
+      encoding: 'utf8',
+    },
   );
 
   assert.match(run.stdout, /no-floating-promises/);
@@ -65,7 +71,10 @@ test('the published package configures Prettier', () => {
   );
 
   assert.equal(
-    execFileSync('node', ['prettier.mjs'], { cwd: project, encoding: 'utf8' }).trim(),
+    execFileSync('node', ['prettier.mjs'], {
+      cwd: project,
+      encoding: 'utf8',
+    }).trim(),
     'true',
   );
 });
