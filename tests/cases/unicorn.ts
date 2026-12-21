@@ -16,7 +16,10 @@ export const unicornCases: RuleCases = {
     },
   ],
   'unicorn/no-abusive-eslint-disable': [
-    { invalid: '/* eslint-disable */\nexport const a = 1;', valid: 'export const a = 1;' },
+    {
+      invalid: '/* eslint-disable */\nexport const a = 1;',
+      valid: 'export const a = 1;',
+    },
   ],
   'unicorn/no-accessor-recursion': [
     {
@@ -88,7 +91,10 @@ export const unicornCases: RuleCases = {
     },
   ],
   'unicorn/prefer-node-protocol': [
-    { invalid: "export { sep } from 'path';", valid: "export { sep } from 'node:path';" },
+    {
+      invalid: "export { sep } from 'path';",
+      valid: "export { sep } from 'node:path';",
+    },
   ],
   'unicorn/prefer-number-properties': [
     {

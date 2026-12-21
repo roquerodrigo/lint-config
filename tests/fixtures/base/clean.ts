@@ -12,5 +12,8 @@ export function totalOf(options: Options): string {
 }
 
 test('a test call needs no void', () => {
-  totalOf({ alpha: 1, zeta: 2 });
+  totalOf({
+    alpha: 1,
+    zeta: 2,
+  });
 });

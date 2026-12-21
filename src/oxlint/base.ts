@@ -4,23 +4,60 @@ import perfectionist from 'eslint-plugin-perfectionist';
 
 import { TEST_FILES } from './test-files.ts';
 
+// A blank line starts a new group, so related properties can stay together.
+const sortWithinGroups = [
+  'error',
+  {
+    order: 'asc',
+    partitionByNewLine: true,
+    type: 'natural',
+  },
+] as const;
+
+const breakBeyondOneItem = { singleLine: { maxItems: 1 } };
+
 // The rules of typescript-eslint strictTypeChecked and stylisticTypeChecked that oxlint implements, the
 // correctness category of every plugin it turns on, perfectionist recommended-natural, and the limits
 // and conventions the projects share. Type-aware rules run on TypeScript 7.1 through tsrs.
 export const base: OxlintConfig = {
   categories: { correctness: 'error' },
   jsPlugins: ['eslint-plugin-perfectionist', '@stylistic/eslint-plugin'],
-  options: { reportUnusedDisableDirectives: 'error', typeAware: true },
+  options: {
+    reportUnusedDisableDirectives: 'error',
+    typeAware: true,
+  },
   overrides: [
     // A suite is one function that grows with its cases.
-    { files: TEST_FILES, rules: { 'max-lines-per-function': 'off' } },
+    {
+      files: TEST_FILES,
+      rules: { 'max-lines-per-function': 'off' },
+    },
   ],
   plugins: ['typescript', 'unicorn', 'oxc', 'import'],
   rules: {
     ...perfectionist.configs['recommended-natural'].rules,
+    // One property per line, which Prettier then keeps. It would join the other constructs again, so
+    // they are left to it.
+    '@stylistic/list-style': [
+      'error',
+      {
+        overrides: {
+          '()': 'off',
+          '<>': 'off',
+          '[]': 'off',
+          ObjectExpression: breakBeyondOneItem,
+          TSInterfaceBody: { singleLine: { maxItems: 0 } },
+          '{}': 'off',
+        },
+      },
+    ],
     '@stylistic/padding-line-between-statements': [
       'error',
-      { blankLine: 'always', next: 'return', prev: '*' },
+      {
+        blankLine: 'always',
+        next: 'return',
+        prev: '*',
+      },
     ],
     'array-callback-return': 'error',
     curly: ['error', 'all'],
@@ -36,7 +73,14 @@ export const base: OxlintConfig = {
     'import/no-self-import': 'error',
     'logical-assignment-operators': 'error',
     'max-depth': ['error', 3],
-    'max-lines-per-function': ['error', { max: 80, skipBlankLines: true, skipComments: true }],
+    'max-lines-per-function': [
+      'error',
+      {
+        max: 100,
+        skipBlankLines: true,
+        skipComments: true,
+      },
+    ],
     'max-params': ['error', 5],
     'no-array-constructor': 'error',
     'no-case-declarations': 'error',
@@ -71,6 +115,9 @@ export const base: OxlintConfig = {
     'oxc/approx-constant': 'error',
     'oxc/misrefactored-assign-op': 'error',
     'oxc/no-accumulating-spread': 'error',
+    'perfectionist/sort-interfaces': [...sortWithinGroups],
+    'perfectionist/sort-object-types': [...sortWithinGroups],
+    'perfectionist/sort-objects': [...sortWithinGroups],
     'prefer-const': 'error',
     'prefer-rest-params': 'error',
     'prefer-spread': 'error',
@@ -103,7 +150,11 @@ export const base: OxlintConfig = {
       'error',
       {
         allowForKnownSafeCalls: [
-          { from: 'package', name: ['describe', 'it', 'suite', 'test'], package: 'node:test' },
+          {
+            from: 'package',
+            name: ['describe', 'it', 'suite', 'test'],
+            package: 'node:test',
+          },
         ],
       },
     ],

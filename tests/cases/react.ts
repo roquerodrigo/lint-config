@@ -127,6 +127,10 @@ export const reactCases: RuleCases = {
     },
   ],
   'react/self-closing-comp': [
-    { extension: 'tsx', invalid: 'export const a = <p></p>;', valid: 'export const a = <p />;' },
+    {
+      extension: 'tsx',
+      invalid: 'export const a = <p></p>;',
+      valid: 'export const a = <p />;',
+    },
   ],
 };
