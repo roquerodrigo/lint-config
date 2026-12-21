@@ -121,7 +121,18 @@ export const base: OxlintConfig = {
         allowRegExp: false,
       },
     ],
-    'typescript/restrict-template-expressions': ['error', { allowNumber: true }],
+    // Every option is spelled out: oxlint allows whatever is left out.
+    'typescript/restrict-template-expressions': [
+      'error',
+      {
+        allowAny: false,
+        allowBoolean: false,
+        allowNever: false,
+        allowNullish: false,
+        allowNumber: true,
+        allowRegExp: false,
+      },
+    ],
     'typescript/return-await': ['error', 'error-handling-correctness-only'],
     'typescript/switch-exhaustiveness-check': 'error',
     'typescript/unified-signatures': 'error',
