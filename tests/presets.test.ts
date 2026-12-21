@@ -7,8 +7,9 @@ import { base, nextjs, react } from '../src/oxlint/index.ts';
 import prettierConfig from '../src/prettier.ts';
 
 interface Diagnostic {
-  code: string;
+  code?: string;
   filename: string;
+  message: string;
 }
 
 const oxlintBinary = fileURLToPath(new URL('../node_modules/.bin/oxlint', import.meta.url));
@@ -16,7 +17,7 @@ const oxlintBinary = fileURLToPath(new URL('../node_modules/.bin/oxlint', import
 function codesIn(diagnostics: readonly Diagnostic[], filename: string): string[] {
   return diagnostics
     .filter((diagnostic) => diagnostic.filename === filename)
-    .map(({ code }) => code)
+    .map(({ code, message }) => code ?? message)
     .toSorted((first, second) => first.localeCompare(second));
 }
 
@@ -33,6 +34,7 @@ function diagnosticsOf(preset: string): Diagnostic[] {
   return report.diagnostics.map((diagnostic: Diagnostic) => ({
     code: diagnostic.code,
     filename: diagnostic.filename,
+    message: diagnostic.message,
   }));
 }
 
@@ -50,6 +52,8 @@ test('base reports the strict type-aware, sorting and convention rules', () => {
     'typescript(no-floating-promises)',
     'typescript(require-await)',
     'typescript(restrict-template-expressions)',
+    'typescript(strict-boolean-expressions)',
+    'Unused oxlint-disable directive (no problems were reported).',
   ]);
   assert.deepEqual(codesIn(diagnostics, 'clean.ts'), []);
 });
@@ -92,7 +96,7 @@ test('the effective rules change only on purpose', (context) => {
 });
 
 test('the presets stack through extends', () => {
-  assert.deepEqual(base.options, { typeAware: true });
+  assert.deepEqual(base.options, { reportUnusedDisableDirectives: 'error', typeAware: true });
   assert.deepEqual(react.plugins, ['react', 'jsx-a11y']);
   assert.deepEqual(nextjs.plugins, ['nextjs']);
 });

@@ -84,9 +84,10 @@ function reportedCodes(workspace: string): Map<string, Set<string>> {
     ['-c', 'preset.config.ts', '-f', 'json', 'cases'],
     { cwd: workspace, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   );
-  const report = JSON.parse(run.stdout) as { diagnostics: { code: string; filename: string }[] };
+  const report = JSON.parse(run.stdout) as { diagnostics: { code?: string; filename: string }[] };
   const codes = new Map<string, Set<string>>();
-  for (const { code, filename } of report.diagnostics) {
+  // An unused disable directive is reported without a code.
+  for (const { code = '', filename } of report.diagnostics) {
     const kind = path.dirname(filename);
     codes.set(kind, (codes.get(kind) ?? new Set()).add(code.replace('react-hooks(', 'react(')));
   }
