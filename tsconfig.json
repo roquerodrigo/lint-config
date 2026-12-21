@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.strict.json",
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["ES2024"],
@@ -10,9 +11,6 @@
     "erasableSyntaxOnly": true,
     "isolatedModules": true,
     "noEmit": true,
-    "strict": true,
-    "noImplicitOverride": true,
-    "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "types": ["node"]
   },

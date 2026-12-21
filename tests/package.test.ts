@@ -78,3 +78,23 @@ test('the published package configures Prettier', () => {
     'true',
   );
 });
+
+test('the published package shares the compiler options', () => {
+  writeFileSync(
+    path.join(project, 'tsconfig.json'),
+    '{ "extends": "@roquerodrigo/lint-config/tsconfig", "compilerOptions": { "noEmit": true, "types": [] }, "include": ["index.ts"] }',
+  );
+  writeFileSync(
+    path.join(project, 'index.ts'),
+    'export const first = (items: string[]): string => items[0];\n',
+  );
+  const run = spawnSync(path.join(installedDependencies, '.bin/tsc'), ['-p', project], {
+    cwd: project,
+    encoding: 'utf8',
+  });
+
+  assert.match(
+    run.stdout,
+    /index\.ts.*Type 'string \| undefined' is not assignable to type 'string'/,
+  );
+});

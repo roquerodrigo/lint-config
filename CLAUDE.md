@@ -7,10 +7,10 @@ repo, MIT-licensed. `README.md` is the user-facing spec; this file covers how th
 
 - `src/oxlint/` holds one preset per file (`base.ts`, `react.ts`, `nextjs.ts`, `vitest.ts`,
   `nestjs.ts`) and `index.ts`, the `./oxlint` entry point. `src/prettier.ts` is the `./prettier`
-  entry point.
-- The package ships `dist/`, built by `npm run build` (`tsc -p tsconfig.build.json`, which rewrites
-  the `.ts` import extensions). Node does not strip types under `node_modules`, so consumers must
-  get JavaScript.
+  entry point and `tsconfig.strict.json` the `./tsconfig` one, which `tsconfig.json` extends too.
+- The package ships `dist/` and `tsconfig.strict.json`. `npm run build` writes `dist/`
+  (`tsc -p tsconfig.build.json`, which rewrites the `.ts` import extensions). Node does not strip
+  types under `node_modules`, so consumers must get JavaScript.
 - `oxlint.config.ts` and `prettier.config.ts` make the repository lint itself with its own presets.
 - `tests/fixtures/<preset>/` each hold a `preset.config.ts` (not named `oxlint.config.ts`, which
   oxlint would load as a nested config of the repository), a `tsconfig.json` for the type-aware
