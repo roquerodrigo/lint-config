@@ -1,6 +1,6 @@
 # lint-config
 
-Shared [oxlint](https://oxc.rs/docs/guide/usage/linter) and [Prettier](https://prettier.io)
+Shared [oxlint](https://oxc.rs/docs/guide/usage/linter), [Prettier](https://prettier.io) and compiler
 configuration for TypeScript projects. The rules are strict and type-aware: oxlint checks them on
 TypeScript 7.1 through [`tsrs`](https://github.com/oxc-project/tsrs), so a project can run the
 TypeScript 7 compiler without typescript-eslint.
@@ -51,6 +51,16 @@ export default defineConfig({
 Deeply nested objects may need a second run, since overlapping fixes are applied one at a time.
 
 oxlint finds the `tsconfig.json` of every file on its own; the type-aware rules read it.
+
+`tsconfig.json` extends the compiler options the rules count on:
+
+```json
+{ "extends": "@roquerodrigo/lint-config/tsconfig" }
+```
+
+They are `strict`, `noImplicitOverride` and `noUncheckedIndexedAccess`. Without the last one,
+TypeScript says `items[0]` always exists and `no-unnecessary-condition` asks to remove the check for a
+missing item.
 
 Files another tool writes stay out of Prettier through `.prettierignore`, so the two never undo
 each other: the changelog of a release tool, or workflow files delivered verbatim.

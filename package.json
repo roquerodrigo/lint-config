@@ -29,11 +29,13 @@
     "./prettier": {
       "types": "./dist/prettier.d.ts",
       "import": "./dist/prettier.js"
-    }
+    },
+    "./tsconfig": "./tsconfig.strict.json"
   },
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "tsconfig.strict.json"
   ],
   "engines": {
     "node": ">=24"
