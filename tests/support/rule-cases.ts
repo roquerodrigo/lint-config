@@ -25,6 +25,10 @@ export interface RuleOutcome {
 
 type Preset = 'base' | 'nestjs' | 'nextjs' | 'react' | 'vitest';
 
+interface Report {
+  diagnostics: { code?: string; filename: string }[];
+}
+
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 
 const diagnosticScopes: Record<string, string> = {
@@ -86,6 +90,15 @@ function diagnosticCode(rule: string): string {
   return `${diagnosticScopes[scope] ?? scope}(${rule.slice(separator + 1)})`;
 }
 
+function isReport(value: unknown): value is Report {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'diagnostics' in value &&
+    Array.isArray(value.diagnostics)
+  );
+}
+
 function reportedCodes(workspace: string): Map<string, Set<string>> {
   const run = spawnSync(
     path.join(repositoryRoot, 'node_modules/.bin/oxlint'),
@@ -96,7 +109,10 @@ function reportedCodes(workspace: string): Map<string, Set<string>> {
       maxBuffer: 64 * 1024 * 1024,
     },
   );
-  const report = JSON.parse(run.stdout) as { diagnostics: { code?: string; filename: string }[] };
+  const report: unknown = JSON.parse(run.stdout);
+  if (!isReport(report)) {
+    throw new Error(`oxlint printed no report: ${run.stdout.slice(0, 200)}`);
+  }
   const codes = new Map<string, Set<string>>();
   // An unused disable directive is reported without a code.
   for (const { code = '', filename } of report.diagnostics) {

@@ -103,7 +103,7 @@ test('nestjs keeps the imports and the empty classes dependency injection needs'
   assert.deepEqual(codesIn(diagnostics, 'clean.ts'), []);
 });
 
-test('base leaves the length of test callbacks alone', () => {
+test('base allows long suites and partial fakes in test files', () => {
   assert.deepEqual(codesIn(diagnosticsOf('base'), 'long-suite.test.ts'), []);
 });
 

@@ -72,6 +72,8 @@ each other: the changelog of a release tool, or workflow files delivered verbati
     typescript-eslint `strictTypeChecked` and `stylisticTypeChecked` that oxlint implements.
   - Conditions that compare numbers (`strict-boolean-expressions`), since 0 is a value: objects,
     strings and booleans, nullable or not, may still be tested directly.
+  - No assertion to a narrower type (`no-unsafe-type-assertion`): data from outside is checked with a
+    type guard. Test files may assert, since a fake only has the members a test uses.
   - Errors that keep their cause and always carry a message, no reassigned parameters, callbacks that
     always return, and copies instead of in-place `sort` and `reverse`.
   - Imports first and without cycles, duplicates or the bare names of Node modules.

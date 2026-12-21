@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+interface Printer {
+  name: string;
+  print: () => void;
+}
+
+const printer = { name: 'fake' } as unknown as Printer;
+
 describe('a long suite', () => {
+  it('takes a partial fake', () => {
+    assert.equal(printer.name, 'fake');
+  });
+
   it('case 1', () => {
     assert.equal(Math.abs(-1), 1);
   });

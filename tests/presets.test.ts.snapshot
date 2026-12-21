@@ -320,6 +320,7 @@ exports[`the effective rules change only on purpose 1`] = `
   "typescript/no-unsafe-function-type \\"deny\\"",
   "typescript/no-unsafe-member-access \\"deny\\"",
   "typescript/no-unsafe-return \\"deny\\"",
+  "typescript/no-unsafe-type-assertion \\"deny\\"",
   "typescript/no-unsafe-unary-minus \\"deny\\"",
   "typescript/no-useless-default-assignment \\"deny\\"",
   "typescript/no-useless-empty-export \\"deny\\"",
