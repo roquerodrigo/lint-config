@@ -54,14 +54,23 @@ each other: the changelog of a release tool, or workflow files delivered verbati
 
 ## Presets
 
-- **`base`**: the correctness category of oxlint, unicorn and oxc; every rule of typescript-eslint
-  `strictTypeChecked` and `stylisticTypeChecked` that oxlint implements; perfectionist
-  `recommended-natural`; a blank line before every `return` that follows a statement; `curly: all`,
-  `eqeqeq` (null comparisons allowed), `no-else-return`, `no-nested-ternary` and `object-shorthand`;
-  explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
-  `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`; `max-depth` 3, `max-params` 5
-  and `max-lines-per-function` 80.
-- **`react`**: the correctness rules of React, React Hooks and jsx-a11y, plus `rules-of-hooks`.
+- **`base`**
+  - The correctness category of oxlint, typescript, unicorn, oxc and import, and every rule of
+    typescript-eslint `strictTypeChecked` and `stylisticTypeChecked` that oxlint implements.
+  - Conditions that compare numbers (`strict-boolean-expressions`), since 0 is a value: objects,
+    strings and booleans, nullable or not, may still be tested directly.
+  - Errors that keep their cause and always carry a message, no reassigned parameters, callbacks that
+    always return, and copies instead of in-place `sort` and `reverse`.
+  - Imports first and without cycles, duplicates or the bare names of Node modules.
+  - perfectionist `recommended-natural`, a blank line before every `return` that follows a statement,
+    `curly: all`, `eqeqeq` (null comparisons allowed), `no-else-return` and `no-nested-ternary`.
+  - Explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
+    `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`.
+  - `max-depth` 3, `max-params` 5 and `max-lines-per-function` 80.
+  - Disable comments that no longer silence anything are errors.
+- **`react`**: the correctness rules of React, React Hooks and jsx-a11y, `rules-of-hooks`, and rules
+  against components defined during render, context values rebuilt on every render, state derived in
+  effects, buttons without a `type`, unsafe links and frames, and redundant JSX.
 - **`nextjs`**: every Next.js rule oxlint implements.
 
 A few options keep the strict rules practical: numbers, and nothing else beyond strings, are allowed

@@ -53,6 +53,14 @@ export const typescriptCases: RuleCases = {
   'typescript/consistent-type-definitions': [
     { invalid: 'export type A = { b: 1 };', valid: 'export interface A {\n  b: 1;\n}' },
   ],
+  'typescript/consistent-type-exports': [
+    {
+      files: { 'types.ts': 'export interface A {\n  b: 1;\n}' },
+      invalid:
+        "import type { A } from './types';\n\nexport { A };\nexport { A as C } from './types';",
+      valid: "export type { A } from './types';",
+    },
+  ],
   'typescript/consistent-type-imports': [
     {
       files: { 'types.ts': 'export interface A {\n  b: 1;\n}' },
@@ -80,6 +88,12 @@ export const typescriptCases: RuleCases = {
     {
       invalid: 'export class A {\n  public b = 1;\n}',
       valid: 'export class A {\n  b = 1;\n}',
+    },
+  ],
+  'typescript/method-signature-style': [
+    {
+      invalid: 'export interface A {\n  b(c: 1): void;\n}',
+      valid: 'export interface A {\n  b: (c: 1) => void;\n}',
     },
   ],
   'typescript/no-confusing-non-null-assertion': [
@@ -137,6 +151,13 @@ export const typescriptCases: RuleCases = {
     {
       invalid: 'export type A = Omit<{ b: 1 }, "b">;',
       valid: 'export type A = Omit<{ b: 1; c: 1 }, "b">;',
+    },
+  ],
+  'typescript/no-import-type-side-effects': [
+    {
+      files: { 'types.ts': 'export interface A {\n  b: 1;\n}' },
+      invalid: "import { type A } from './types';\n\nexport const f = (a: A): number => a.b;",
+      valid: "import type { A } from './types';\n\nexport const f = (a: A): number => a.b;",
     },
   ],
   'typescript/no-inferrable-types': [
@@ -417,6 +438,25 @@ export const typescriptCases: RuleCases = {
         'export async function f(a: () => Promise<1>): Promise<1> {\n  try {\n    return a();\n  } catch {\n    return 1;\n  }\n}',
       valid:
         'export async function f(a: () => Promise<1>): Promise<1> {\n  try {\n    return await a();\n  } catch {\n    return 1;\n  }\n}',
+    },
+  ],
+  'typescript/strict-boolean-expressions': [
+    {
+      invalid: 'export const f = (a: number | undefined): number => (a ? 1 : 2);',
+      valid: 'export const f = (a: string | undefined): number => (a ? 1 : 2);',
+    },
+    {
+      invalid: 'export const f = (a: number): number => (a ? 1 : 2);',
+      valid: 'export const f = (a: boolean | undefined): number => (a ? 1 : 2);',
+    },
+    {
+      invalid: 'export const f = (a: any): number => (a ? 1 : 2);',
+      valid: 'export const f = (a: { b: 1 } | null): number => (a ? 1 : 2);',
+    },
+    {
+      invalid:
+        'enum A {\n  B = 0,\n  C = 1,\n}\nexport const f = (a: A | undefined): number => (a ? 1 : 2);',
+      valid: 'export const f = (a: string): number => (a ? 1 : 2);',
     },
   ],
   'typescript/switch-exhaustiveness-check': [
