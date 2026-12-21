@@ -23,7 +23,7 @@ export interface RuleOutcome {
   validReports: boolean;
 }
 
-type Preset = 'base' | 'nextjs' | 'react';
+type Preset = 'base' | 'nestjs' | 'nextjs' | 'react' | 'vitest';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 

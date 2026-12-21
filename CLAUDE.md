@@ -5,8 +5,9 @@ repo, MIT-licensed. `README.md` is the user-facing spec; this file covers how th
 
 ## Layout
 
-- `src/oxlint/` holds one preset per file (`base.ts`, `react.ts`, `nextjs.ts`) and `index.ts`, the
-  `./oxlint` entry point. `src/prettier.ts` is the `./prettier` entry point.
+- `src/oxlint/` holds one preset per file (`base.ts`, `react.ts`, `nextjs.ts`, `vitest.ts`,
+  `nestjs.ts`) and `index.ts`, the `./oxlint` entry point. `src/prettier.ts` is the `./prettier`
+  entry point.
 - The package ships `dist/`, built by `npm run build` (`tsc -p tsconfig.build.json`, which rewrites
   the `.ts` import extensions). Node does not strip types under `node_modules`, so consumers must
   get JavaScript.

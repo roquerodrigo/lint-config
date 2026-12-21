@@ -80,6 +80,28 @@ test('nextjs adds the Next.js rules', () => {
   assert.deepEqual(codesIn(diagnostics, 'clean.tsx'), []);
 });
 
+test('vitest reports focused, duplicated and empty tests', () => {
+  const diagnostics = diagnosticsOf('vitest');
+
+  assert.deepEqual(codesIn(diagnostics, 'violations.test.ts'), [
+    'vitest(expect-expect)',
+    'vitest(no-focused-tests)',
+    'vitest(no-identical-title)',
+  ]);
+  assert.deepEqual(codesIn(diagnostics, 'clean.test.ts'), []);
+});
+
+test('nestjs keeps the imports and the empty classes dependency injection needs', () => {
+  const diagnostics = diagnosticsOf('nestjs');
+
+  assert.deepEqual(codesIn(diagnostics, 'violations.ts'), ['typescript(no-extraneous-class)']);
+  assert.deepEqual(codesIn(diagnostics, 'clean.ts'), []);
+});
+
+test('base leaves the length of test callbacks alone', () => {
+  assert.deepEqual(codesIn(diagnosticsOf('base'), 'long-suite.test.ts'), []);
+});
+
 test('the effective rules change only on purpose', (context) => {
   const fixtures = fileURLToPath(new URL('fixtures/nextjs/', import.meta.url));
   const run = spawnSync(oxlintBinary, ['-c', 'preset.config.ts', '--print-config'], {

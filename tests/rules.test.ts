@@ -3,9 +3,11 @@ import type { OxlintConfig } from 'oxlint';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { base, react } from '../src/oxlint/index.ts';
+import { base, nestjs, react, vitest } from '../src/oxlint/index.ts';
 import { baseCases } from './cases/base.ts';
+import { nestjsCases } from './cases/nestjs.ts';
 import { reactCases } from './cases/react.ts';
+import { vitestCases } from './cases/vitest.ts';
 import { enabledRules, lintRuleCases, type RuleCases } from './support/rule-cases.ts';
 
 function assertEveryRuleHasACase(preset: OxlintConfig, cases: RuleCases): void {
@@ -28,18 +30,19 @@ function assertOutcomes(outcomes: ReturnType<typeof lintRuleCases>): void {
   );
 }
 
-test('every rule base turns on has a case', () => {
-  assertEveryRuleHasACase(base, baseCases);
-});
+const presets = [
+  { cases: baseCases, name: 'base', preset: base, stack: ['base'] },
+  { cases: nestjsCases, name: 'nestjs', preset: nestjs, stack: ['base', 'nestjs'] },
+  { cases: reactCases, name: 'react', preset: react, stack: ['base', 'react'] },
+  { cases: vitestCases, name: 'vitest', preset: vitest, stack: ['base', 'vitest'] },
+] as const;
 
-test('base reports the invalid cases and accepts the valid ones', () => {
-  assertOutcomes(lintRuleCases(['base'], baseCases));
-});
+for (const { cases, name, preset, stack } of presets) {
+  test(`every rule ${name} turns on has a case`, () => {
+    assertEveryRuleHasACase(preset, cases);
+  });
 
-test('every rule react turns on has a case', () => {
-  assertEveryRuleHasACase(react, reactCases);
-});
-
-test('react reports the invalid cases and accepts the valid ones', () => {
-  assertOutcomes(lintRuleCases(['base', 'react'], reactCases));
-});
+  test(`${name} reports the invalid cases and accepts the valid ones`, () => {
+    assertOutcomes(lintRuleCases(stack, cases));
+  });
+}
