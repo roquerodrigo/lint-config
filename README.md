@@ -14,6 +14,13 @@ npm install --save-dev @roquerodrigo/lint-config oxlint prettier typescript
 `tsrs`, `eslint-plugin-perfectionist` and `@stylistic/eslint-plugin` come with the package.
 Node 24 or later is required.
 
+pnpm keeps transitive dependencies out of the root `node_modules`, where oxlint looks for `tsrs`, so
+a pnpm project hoists it in `pnpm-workspace.yaml`:
+
+```yaml
+publicHoistPattern: ['tsrs']
+```
+
 ## Use
 
 `oxlint.config.ts` stacks the presets the project needs:
@@ -54,18 +61,19 @@ each other: the changelog of a release tool, or workflow files delivered verbati
   explicit return types (expressions excepted), no `public` modifier, `consistent-type-imports`,
   `prefer-readonly`, `switch-exhaustiveness-check` and `no-shadow`; `max-depth` 3, `max-params` 5
   and `max-lines-per-function` 80.
-- **`react`**: the React, React Hooks and jsx-a11y rules oxlint implements, the hooks rules
-  included.
+- **`react`**: the correctness rules of React, React Hooks and jsx-a11y, plus `rules-of-hooks`.
 - **`nextjs`**: every Next.js rule oxlint implements.
 
-A few options keep the strict rules practical: numbers are allowed in template literals,
-`node:test` calls may float their promises, and promise-returning functions may be passed to JSX
+A few options keep the strict rules practical: numbers, and nothing else beyond strings, are allowed
+in template literals, `node:test` calls may float their promises, and promise-returning functions may be passed to JSX
 attributes.
 
 Prettier uses a 100 column line and single quotes.
 
 ## Contributing
 
-`npm run lint`, `npm test` and `npm run build` must pass. Every preset has fixtures under
-`tests/fixtures/<preset>/`: `violations.*` lists the rules the preset must report and `clean.*`
-must report nothing, so a change to the rules shows up in the tests.
+`npm run lint`, `npm test` and `npm run build` must pass. Every rule a preset lists has a case under
+`tests/cases/`, with code the rule must report and code it must accept; a rule without one fails the
+tests. `tests/fixtures/<preset>/` checks the presets as a whole: `violations.*` lists the rules the
+preset must report and `clean.*` must report nothing. When the effective rules change on purpose, an
+oxlint upgrade included, `npm run test:update` rewrites their snapshot.

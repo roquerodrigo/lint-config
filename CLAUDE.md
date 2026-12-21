@@ -14,7 +14,10 @@ repo, MIT-licensed. `README.md` is the user-facing spec; this file covers how th
 - `tests/fixtures/<preset>/` each hold a `preset.config.ts` (not named `oxlint.config.ts`, which
   oxlint would load as a nested config of the repository), a `tsconfig.json` for the type-aware
   rules, a `violations.*` file and a `clean.*` file. `tests/presets.test.ts` runs oxlint on each
-  folder and compares the reported rules.
+  folder, compares the reported rules and keeps a snapshot of the effective ones.
+- `tests/cases/` holds one invalid and one valid snippet, at least, for every rule a preset lists;
+  `tests/rules.test.ts` fails when a rule has none. A rule with options gets a case per option.
+- `tests/package.test.ts` lints a project with the tarball npm would publish.
 
 ## Conventions
 
@@ -23,7 +26,9 @@ repo, MIT-licensed. `README.md` is the user-facing spec; this file covers how th
   README with the reason.
 - A rule covered by the correctness category is not listed again in `base.ts` unless it takes
   options.
-- Changing a preset changes its fixtures and the README in the same commit.
+- oxlint does not merge the strict options of typescript-eslint: an option left out falls back to the
+  rule's own default, often the lenient one, so list every option.
+- Changing a preset changes its cases, its fixtures and the README in the same commit.
 - Commits are Conventional Commits; releases come from Release Autopilot (`release.yml`) and publish
   to npm through trusted publishing.
 

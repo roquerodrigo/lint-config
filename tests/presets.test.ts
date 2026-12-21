@@ -76,6 +76,21 @@ test('nextjs adds the Next.js rules', () => {
   assert.deepEqual(codesIn(diagnostics, 'clean.tsx'), []);
 });
 
+test('the effective rules change only on purpose', (context) => {
+  const fixtures = fileURLToPath(new URL('fixtures/nextjs/', import.meta.url));
+  const run = spawnSync(oxlintBinary, ['-c', 'preset.config.ts', '--print-config'], {
+    cwd: fixtures,
+    encoding: 'utf8',
+  });
+  const { rules } = JSON.parse(run.stdout) as { rules: Record<string, unknown> };
+
+  context.assert.snapshot(
+    Object.entries(rules)
+      .map(([rule, setting]) => `${rule} ${JSON.stringify(setting)}`)
+      .toSorted(),
+  );
+});
+
 test('the presets stack through extends', () => {
   assert.deepEqual(base.options, { typeAware: true });
   assert.deepEqual(react.plugins, ['react', 'jsx-a11y']);
